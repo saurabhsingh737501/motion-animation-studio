@@ -4,7 +4,7 @@
 
 Make 2D motion graphics and explainer videos from code with [Claude Code](https://claude.com/claude-code). Everything runs on your own computer, with no paid services.
 
-![A frame from the "Big Ideas Start Small" sample](docs/preview.png)
+![The "Big Ideas Start Small" sample: a light bulb pops in, lights up, and the title rises letter by letter](docs/demo.gif)
 
 ## What's inside
 
@@ -15,6 +15,7 @@ Make 2D motion graphics and explainer videos from code with [Claude Code](https:
 | `lib/motion.cjs` | Easing, stagger, shake, parallax and other motion helpers |
 | `lib/runner.cjs` | Renders scenes to MP4 with crossfades and optional audio |
 | `scenes/` | Two sample scenes to run or copy |
+| [`community/`](community/README.md) | A gallery of scenes made by contributors |
 
 ## Get started
 
@@ -72,13 +73,21 @@ render({ scenes: [scene], out: 'out/hello.mp4' })
 .claude/skills/   the two Claude Code skills
 lib/              motion helpers and the renderer
 scenes/           sample scenes
+community/        the community gallery
+scripts/          render a scene, rebuild the gallery
 test/             a quick check, run with npm test
 docs/             images for this README
 ```
 
+## Community gallery
+
+[<img src="community/previews/paper-plane.png" width="320" alt="Paper plane at sunset">](community/README.md)
+
+[See the gallery and add your own scene →](community/README.md)
+
 ## Contributing
 
-Pull requests are welcome, including your first one. Start with a [good first issue](https://github.com/saurabhsingh737501/motion-animation-studio/labels/good%20first%20issue) and read the [contributing guide](CONTRIBUTING.md).
+Pull requests are welcome, including your first one. Start with a [good first issue](https://github.com/saurabhsingh737501/motion-animation-studio/labels/good%20first%20issue) and read the [contributing guide](CONTRIBUTING.md). Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Credits
 

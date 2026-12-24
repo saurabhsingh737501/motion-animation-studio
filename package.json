@@ -6,9 +6,11 @@
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
-    "test": "node test/smoke.cjs",
+    "test": "node test/smoke.cjs && node test/community.cjs",
     "sample": "node scenes/idea5s.cjs",
-    "sample:sunrise": "node scenes/sunrise.cjs"
+    "sample:sunrise": "node scenes/sunrise.cjs",
+    "scene": "node scripts/scene.cjs",
+    "gallery": "node scripts/gallery.cjs"
   },
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",

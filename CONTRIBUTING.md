@@ -4,6 +4,7 @@ Thanks for helping. Bug fixes, new scenes, new motion helpers, better docs and s
 
 ## Find something to do
 
+- Add your own animation to the [community gallery](community/README.md#add-your-scene). It's the easiest first contribution.
 - Pick an issue labelled [good first issue](https://github.com/saurabhsingh737501/motion-animation-studio/labels/good%20first%20issue) and comment that you're taking it.
 - For a bigger change, open an issue first so we can agree on the approach.
 
