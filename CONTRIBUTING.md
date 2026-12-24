@@ -35,4 +35,4 @@ Thanks for helping. Bug fixes, new scenes, new motion helpers, better docs and s
 2. Push your branch and open a pull request against `main`.
 3. Say what changed and why. For a visual change, add a screenshot or GIF.
 
-The tests run on Linux, Windows and macOS for every pull request. By contributing, you agree that your work is released under the [MIT License](LICENSE).
+The tests run on Linux and Windows for every pull request. By contributing, you agree that your work is released under the [MIT License](LICENSE).

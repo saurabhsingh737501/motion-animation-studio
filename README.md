@@ -19,7 +19,7 @@ Make 2D motion graphics and explainer videos from code with [Claude Code](https:
 
 ## Get started
 
-Works on Linux, Windows and macOS. You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 20 or newer.
+Works on Linux and Windows. You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
 git clone https://github.com/saurabhsingh737501/motion-animation-studio.git
