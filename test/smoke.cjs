@@ -28,6 +28,25 @@ async function main() {
   await render({ scenes: [box('#0f1b3d'), box('#2f7a4d')], out, W: 320, H: 180, fps: 30 })
   const info = execFileSync(ffprobe, ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_frames', '-of', 'csv=p=0', out]).toString().trim()
   assert.strictEqual(info, '320,180,60')
+
+  // Verify render() rejects with a helpful message when ffmpeg cannot start
+  const ffmpegPkg = require.resolve('@ffmpeg-installer/ffmpeg')
+  const runnerPath = require.resolve('../lib/runner.cjs')
+  const origFfmpeg = require.cache[ffmpegPkg].exports
+  const missingFfmpeg = '/nonexistent/path/to/ffmpeg'
+  try {
+    require.cache[ffmpegPkg].exports = { path: missingFfmpeg }
+    delete require.cache[runnerPath]
+    const { render: brokenRender } = require('../lib/runner.cjs')
+    await assert.rejects(
+      () => brokenRender({ scenes: [box('#0f1b3d')], out: 'out/missing.mp4', W: 64, H: 64, fps: 10 }),
+      (err) => err instanceof Error && err.message.includes(missingFfmpeg) && /windows/i.test(err.message) && /shorter/i.test(err.message)
+    )
+  } finally {
+    require.cache[ffmpegPkg].exports = origFfmpeg
+    delete require.cache[runnerPath]
+  }
+
   console.log('PASS')
 }
 main().catch((e) => { console.error(e); process.exit(1) })
