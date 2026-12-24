@@ -1,0 +1,25 @@
+{
+  "name": "motion-animation-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make 2D motion graphics and explainer videos from code with Claude Code. Free and local.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test/smoke.cjs",
+    "sample": "node scenes/idea5s.cjs",
+    "sample:sunrise": "node scenes/sunrise.cjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saurabhsingh737501/motion-animation-studio.git"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

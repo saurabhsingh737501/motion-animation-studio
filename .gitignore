@@ -1,0 +1,7 @@
+node_modules/
+out/
+explainers/
+*.mp4
+*.wav
+*.log
+.env
