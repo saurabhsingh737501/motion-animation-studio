@@ -5,6 +5,8 @@ const ffprobe = require('@ffprobe-installer/ffprobe').path
 const { ease, clamp, map, tween, rng } = require('../lib/motion.cjs')
 const { render, still } = require('../lib/runner.cjs')
 
+require('./captions.cjs')
+
 for (const [name, fn] of Object.entries(ease)) {
   assert(Math.abs(fn(0)) < 1e-6, `ease.${name}(0) should be 0`)
   assert(Math.abs(fn(1) - 1) < 1e-6, `ease.${name}(1) should be 1`)
