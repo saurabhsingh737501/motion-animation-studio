@@ -13,7 +13,7 @@ No paid services or APIs. Build on the `motion-animation` skill and its helpers 
 3. **Storyboard:** per scene one line: narration, visual metaphor, on-screen text, duration. Save as `storyboard.md`. Get user OK before building if the video is long.
 4. **Voiceover (free, local):** the computer's built-in text-to-speech (Windows: PowerShell `System.Speech`; macOS: `say`; Linux: `espeak-ng`) -> WAV per scene. Measure each WAV length with ffprobe and set scene `seconds` from it so visuals match speech.
 5. **Scenes:** one file per scene in `explainers/<name>/scenes/`, each `{ seconds, draw(g, t, W, H) }`. Reuse a shared `style.cjs` (palette, fonts, helper shapes) so every scene looks the same.
-6. **Captions:** draw text synced to narration timing (split by sentence or word, fade in/out). Keep large and readable, safe margins.
+6. **Captions:** call `drawCaption(g, t, W, H, phrases)` from `lib/motion.cjs` after drawing the scene. Use short phrases like `[{ start: 0, end: 0.5, text: 'Water warms up.' }]`. Times are scene progress (0–1), start inclusive and end exclusive. For cues in seconds, pass `t * seconds` instead of `t`. The first active phrase wraps inside safe margins on a dark backing.
 7. **Mix and export:** concatenate scene WAVs, add quiet looping background music only if a free licensed file is provided by the user (duck under voice), render with `render({ scenes, out, audio })`, 1920x1080, 30 fps, H.264.
 8. **Check:** `still()` 1-2 frames per scene at most, fix, render once. Report file path and duration.
 
